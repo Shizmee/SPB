@@ -1,0 +1,640 @@
+/* =====================================================
+   Dark Blue Theme for Fuel Scan Buddy
+   ===================================================== */
+
+/* Base Styles */
+body {
+    background: #0f172a;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    transform: translateY(-1px);
+}
+
+/* Specialized Card Types */
+.stat-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+}
+
+.stat-card:hover {
+    background: rgba(15, 23, 42, 1);
+    border-color: rgba(59, 130, 246, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+}
+
+.form-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 1rem;
+}
+
+.table-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 1rem;
+}
+
+.report-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+}
+
+.report-card:hover {
+    background: rgba(15, 23, 42, 1);
+    border-color: rgba(59, 130, 246, 0.5);
+    transform: translateY(-2px);
+}
+
+.user-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    transition: all 0.3s ease;
+    border-radius: 1rem;
+}
+
+.user-card:hover {
+    background: rgba(15, 23, 42, 1);
+    border-color: rgba(59, 130, 246, 0.5);
+    transform: translateY(-2px);
+}
+
+.filter-card {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 1rem;
+}
+
+/* Sidebar */
+.sidebar {
+    transition: all 0.3s ease;
+    transform: translateX(0);
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(59, 130, 246, 0.2);
+    z-index: 40;
+}
+
+.sidebar.collapsed {
+    transform: translateX(-100%) !important;
+}
+
+#sidebarToggle {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 50;
+    background: rgba(59, 130, 246, 0.8);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+#sidebarToggle:hover {
+    background: rgba(15, 23, 42, 0.9);
+    transform: scale(1.05);
+}
+
+#sidebarToggle.collapsed {
+    left: 20px;
+}
+
+.main-content {
+    transition: margin-left 0.3s ease;
+    margin-left: 256px; /* 16rem = 256px */
+}
+
+.main-content.expanded {
+    margin-left: 0;
+}
+
+/* Ensure main content is properly positioned on all screen sizes */
+@media (max-width: 1024px) {
+    .main-content {
+        margin-left: 0 !important;
+        padding-top: 4rem !important;
+    }
+}
+
+/* Form Elements */
+input, select, textarea {
+    background: rgba(15, 23, 42, 0.9) !important;
+    border: 1px solid rgba(12, 48, 105, 0.452) !important;
+    color: white !important;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: rgba(15, 23, 42, 0.9) !important;
+    box-shadow: 0 0 0 3px rgba(515, 23, 42, 0.9) !important;
+    background: rgba(15, 23, 42, 1) !important;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(156, 163, 175, 0.7) !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.6);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: rgba(15, 23, 42, 0.9);
+    border-color: rgba(59, 130, 246, 0.8);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(115, 23, 42, 0.9);
+    border: 1px solid rgba(107, 114, 128, 0.6);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: rgba(107, 114, 128, 1);
+    border-color: rgba(107, 114, 128, 0.8);
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: rgba(239, 68, 68, 0.8);
+    border: 1px solid rgba(239, 68, 68, 0.6);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background: rgba(239, 68, 68, 1);
+    border-color: rgba(239, 68, 68, 0.8);
+    transform: translateY(-1px);
+}
+
+/* Tables */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+th {
+    background: rgba(15, 23, 42, 0.9);
+    border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+    color: white;
+    font-weight: 600;
+}
+
+tr {
+    transition: all 0.2s ease;
+}
+
+tr:hover {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+td {
+    border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+    color: #e5e7eb;
+}
+
+/* Status Badges */
+.badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-success {
+    background: rgba(34, 197, 94, 0.2);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.4);
+}
+
+.badge-warning {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+}
+
+.badge-danger {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.badge-info {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+/* Navigation */
+.nav-link {
+    transition: all 0.3s ease;
+    border-radius: 0.5rem;
+}
+
+.nav-link:hover {
+    background: rgba(59, 130, 246, 0.2);
+    transform: translateX(4px);
+}
+
+.nav-link.active {
+    background: rgba(59, 130, 246, 0.3);
+    border-left: 4px solid #3b82f6;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 0.75rem;
+    border: 1px solid;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.alert-success {
+    background: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: #86efac;
+}
+
+.alert-error {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.alert-warning {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #fcd34d;
+}
+
+.alert-info {
+    background: rgba(59, 130, 246, 0.1);
+    border-color: rgba(59, 130, 246, 0.3);
+    color: #93c5fd;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.pagination a, .pagination span {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.pagination a:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.4);
+    transform: translateY(-1px);
+}
+
+.pagination .current {
+    background: rgba(59, 130, 246, 0.4);
+    border-color: rgba(59, 130, 246, 0.6);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .glass-card {
+        margin: 0.5rem;
+        border-radius: 0.75rem;
+    }
+    
+    /* Ensure sidebar takes full height on mobile */
+    .sidebar {
+        height: 100vh;
+        width: 280px;
+        max-width: 85vw;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Improve touch scrolling on mobile */
+    .sidebar nav {
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+    
+    /* Hide scrollbar on mobile but keep functionality */
+    .sidebar::-webkit-scrollbar {
+        width: 4px;
+    }
+    
+    .sidebar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    
+    .sidebar::-webkit-scrollbar-thumb {
+        background: rgba(59, 130, 246, 0.3);
+        border-radius: 2px;
+    }
+    
+    /* Mobile menu button styling */
+    .mobile-menu-btn {
+        position: fixed;
+        top: 1rem;
+        left: 1rem;
+        z-index: 50;
+        background: rgba(59, 130, 246, 0.95);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        padding: 0.75rem;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        font-size: 1.1rem;
+    }
+    
+    .mobile-menu-btn:hover {
+        background: rgba(59, 130, 246, 1);
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+    
+    .mobile-menu-btn:active {
+        transform: scale(0.95);
+    }
+    
+    /* Mobile overlay */
+    #mobileOverlay {
+        transition: opacity 0.3s ease;
+        z-index: 30;
+    }
+}
+
+/* Collapsible Sidebar Module Groups */
+.sidebar-group-header {
+    transition: all 0.3s ease;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    pointer-events: none !important; /* Disable clicking on module headers */
+}
+
+.sidebar-group-header:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-group-header.active {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-group-header .toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.sidebar-group-header.active .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.sidebar-group-content {
+    transition: all 0.3s ease;
+    max-height: 500px;
+    overflow: hidden;
+    opacity: 1;
+}
+
+.sidebar-group-content.hidden {
+    max-height: 0 !important;
+    opacity: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: none !important;
+    visibility: hidden !important;
+    overflow: hidden !important;
+}
+
+/* Ensure module groups start collapsed by default */
+.sidebar-group-content {
+    display: block;
+}
+
+.sidebar-group-content.hidden {
+    display: none;
+}
+
+/* Mobile Responsiveness for Sidebar */
+@media (max-width: 1024px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+    
+    .sidebar.translate-x-0 {
+        transform: translateX(0);
+    }
+    
+    .main-content {
+        margin-left: 0;
+    }
+    
+    #sidebarToggle {
+        display: none !important;
+    }
+    
+    #mobileMenuBtn {
+        display: block !important;
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        z-index: 50 !important;
+    }
+}
+
+@media (min-width: 1025px) {
+    #mobileMenuBtn {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+    }
+    
+    #sidebarToggle {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: fixed !important;
+        top: 1rem !important;
+        left: 1rem !important;
+        z-index: 50 !important;
+        background: rgba(59, 130, 246, 0.9) !important;
+        color: white !important;
+        padding: 0.75rem !important;
+        border-radius: 0.5rem !important;
+        cursor: pointer !important;
+        transition: all 0.3s ease !important;
+        backdrop-filter: blur(10px) !important;
+        border: none !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+        width: auto !important;
+        height: auto !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+    }
+    
+    #sidebarToggle:hover {
+        background: rgba(59, 130, 246, 1) !important;
+        transform: scale(1.05) !important;
+    }
+    
+    /* Force desktop button visibility */
+    #sidebarToggle.hidden {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    /* Override Tailwind classes for desktop sidebar collapse */
+    #sidebar.collapsed {
+        transform: translateX(-100%) !important;
+    }
+    
+    #sidebar:not(.collapsed) {
+        transform: translateX(0) !important;
+    }
+    
+    /* Main content adjustment for desktop sidebar */
+    .main-content {
+        margin-left: 256px !important;
+        transition: margin-left 0.3s ease !important;
+    }
+    
+    .main-content.expanded {
+        margin-left: 0 !important;
+    }
+    
+    /* Handle pages using ml-64 class */
+    .ml-64 {
+        margin-left: 256px !important;
+        transition: margin-left 0.3s ease !important;
+    }
+    
+    /* When sidebar is collapsed, adjust all content with ml-64 */
+    body:has(#sidebar.collapsed) .ml-64 {
+        margin-left: 0 !important;
+    }
+    
+    /* Alternative approach for browsers that don't support :has() */
+    #sidebar.collapsed ~ * .ml-64,
+    #sidebar.collapsed ~ .ml-64 {
+        margin-left: 0 !important;
+    }
+    
+    /* Additional desktop button visibility rules */
+    #sidebarToggle {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+    }
+    
+    /* Override any potential Tailwind classes */
+    #sidebarToggle.lg\:block {
+        display: block !important;
+    }
+    
+    #sidebarToggle.hidden {
+        display: block !important;
+    }
+}
+
+
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.4);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.6);
+}
+
+/* Focus States for Accessibility */
+*:focus {
+    outline: 2px solid rgba(59, 130, 246, 0.5);
+    outline-offset: 2px;
+}
+
+/* Loading States */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.spinner {
+    border: 2px solid rgba(59, 130, 246, 0.3);
+    border-top: 2px solid #3b82f6;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

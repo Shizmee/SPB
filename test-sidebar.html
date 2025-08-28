@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sidebar Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/dark-blue-theme.css">
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <?php 
+    $currentPage = 'test';
+    include 'sidebar.php'; 
+    ?>
+    
+    <div class="ml-64 p-6">
+        <h1 class="text-3xl font-bold text-blue-400">Sidebar Test Page</h1>
+        <p class="mt-4">This page is to test if the sidebar is working properly.</p>
+        
+        <div class="mt-6">
+            <h2 class="text-xl font-semibold mb-4">Sidebar Elements Check:</h2>
+            <div id="sidebarCheck" class="bg-gray-800 p-4 rounded-lg">
+                <p>Checking sidebar elements...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/sidebar.js"></script>
+    <script>
+        // Test sidebar functionality
+        setTimeout(() => {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileOverlay = document.getElementById('mobileOverlay');
+            
+            const checkDiv = document.getElementById('sidebarCheck');
+            let html = '<h3 class="font-semibold mb-2">Sidebar Elements Status:</h3>';
+            
+            html += `<p>Sidebar: ${sidebar ? '✅ Found' : '❌ Not Found'}</p>`;
+            html += `<p>Desktop Toggle: ${sidebarToggle ? '✅ Found' : '❌ Not Found'}</p>`;
+            html += `<p>Mobile Menu Button: ${mobileMenuBtn ? '✅ Found' : '❌ Not Found'}</p>`;
+            html += `<p>Mobile Overlay: ${mobileOverlay ? '✅ Found' : '❌ Not Found'}</p>`;
+            
+            html += '<h3 class="font-semibold mt-4 mb-2">Test Instructions:</h3>';
+            html += '<p>1. Try clicking the hamburger button (top-left)</p>';
+            html += '<p>2. On desktop: Look for sidebar toggle button</p>';
+            html += '<p>3. On mobile: Look for mobile menu button</p>';
+            
+            checkDiv.innerHTML = html;
+        }, 2000);
+    </script>
+</body>
+</html>
